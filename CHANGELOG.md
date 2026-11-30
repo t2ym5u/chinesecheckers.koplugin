@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.0] - 2026-11-30
+
+### Added
+- First release: Chinese Checkers on the 121-hole star for 2, 3, 4 or 6
+  players, any of them the computer, at three levels. Steps and chains of
+  jumps, every reachable hole shown when a piece is selected, a win rule
+  that a piece left in your target point cannot block, undo, auto-save.
+- Halma (menu: Board): the same race on a 16×16 board of squares, eight-way
+  steps and jumps, corner camps of 19 pieces (2 players) or 13 (4), same
+  computer levels.
+- Needs game-common 1.21.0 (hex_grid).

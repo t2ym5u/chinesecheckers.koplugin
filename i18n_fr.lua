@@ -1,0 +1,31 @@
+return {
+    -- Shared with other plugins (same French text), repeated here so this
+    -- plugin is translated even when none of them is installed.
+    ["%1 to move"]        = { fr = "%1 jouent", es = "Mueven %1", de = "%1 ist am Zug" },
+    ["AI is thinking..."] = { fr = "L'IA réfléchit...", es = "La IA está pensando...", de = "KI denkt nach..." },
+    ["Difficulty: %1"]    = { fr = "Difficulté : %1", es = "Dificultad: %1", de = "Schwierigkeit: %1" },
+    ["Players"]           = { fr = "Joueurs", es = "Jugadores", de = "Spieler" },
+    ["People"]            = { fr = "Personnes", es = "Personas", de = "Personen" },
+    ["Nothing to undo."]  = { fr = "Rien à annuler.", es = "Nada que deshacer.", de = "Nichts rückgängig zu machen." },
+    ["That piece cannot move."] = { fr = "Ce pion ne peut pas bouger.", es = "Esa ficha no puede moverse.", de = "Dieser Stein kann nicht ziehen." },
+
+    ["Chinese Checkers"] = { fr = "Dames chinoises", es = "Damas chinas", de = "Stern-Halma" },
+    ["Race your ten pieces across the star by steps and chains of jumps: 2, 3, 4 or 6 players, any of them the computer."] = { fr = "Faites traverser l'étoile à vos dix pions, par pas et par sauts en chaîne : 2, 3, 4 ou 6 joueurs, chacun pouvant être l'ordinateur.", es = "Cruza la estrella con tus diez fichas, a pasos y con saltos encadenados: 2, 3, 4 o 6 jugadores, cualquiera de ellos el ordenador.", de = "Bring deine zehn Steine mit Schritten und Sprungketten über den Stern: 2, 3, 4 oder 6 Spieler, jeder davon auch der Computer." },
+    ["People: %1"]       = { fr = "Personnes : %1", es = "Personas: %1", de = "Personen: %1" },
+    ["%1 (no computer)"] = { fr = "%1 (sans ordinateur)", es = "%1 (sin ordenador)", de = "%1 (ohne Computer)" },
+    ["%1 (and %2 computer)"] = { fr = "%1 (et %2 ordinateur)", es = "%1 (y %2 ordenador)", de = "%1 (und %2 Computer)" },
+    ["%1 (computer)"]    = { fr = "%1 (ordinateur)", es = "%1 (ordenador)", de = "%1 (Computer)" },
+    ["%1 win!"]          = { fr = "%1 gagnent !", es = "¡Ganan %1!", de = "%1 gewinnen!" },
+    ["Home: %1/%2"]      = { fr = "Arrivés : %1/%2", es = "En casa: %1/%2", de = "Angekommen: %1/%2" },
+    ["Halma"] = { fr = "Halma", es = "Halma", de = "Halma" },
+    ["Board"] = { fr = "Plateau", es = "Tablero", de = "Brett" },
+    ["Board: %1"] = { fr = "Plateau : %1", es = "Tablero: %1", de = "Brett: %1" },
+    ["Star"] = { fr = "Étoile", es = "Estrella", de = "Stern" },
+    ["Halma, 16×16"] = { fr = "Halma, 16×16", es = "Halma, 16×16", de = "Halma, 16×16" },
+    ["Black discs"]   = { fr = "Disques noirs", es = "Discos negros", de = "Schwarze Scheiben" },
+    ["White discs"]   = { fr = "Disques blancs", es = "Discos blancos", de = "Weiße Scheiben" },
+    ["Grey discs"]    = { fr = "Disques gris", es = "Discos grises", de = "Graue Scheiben" },
+    ["Black squares"] = { fr = "Carrés noirs", es = "Cuadrados negros", de = "Schwarze Quadrate" },
+    ["White squares"] = { fr = "Carrés blancs", es = "Cuadrados blancos", de = "Weiße Quadrate" },
+    ["Grey squares"]  = { fr = "Carrés gris", es = "Cuadrados grises", de = "Graue Quadrate" },
+}
