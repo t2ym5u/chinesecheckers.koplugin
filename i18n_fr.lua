@@ -28,4 +28,7 @@ return {
     ["Black squares"] = { fr = "Carrés noirs", es = "Cuadrados negros", de = "Schwarze Quadrate" },
     ["White squares"] = { fr = "Carrés blancs", es = "Cuadrados blancos", de = "Weiße Quadrate" },
     ["Grey squares"]  = { fr = "Carrés gris", es = "Cuadrados grises", de = "Graue Quadrate" },
+    ["Suggest a move"] = { fr = "Suggérer un coup", es = "Sugerir una jugada", de = "Zug vorschlagen" },
+    ["Thinking…"] = { fr = "Réflexion…", es = "Pensando…", de = "Denke nach…" },
+    ["Suggested move highlighted"] = { fr = "Coup suggéré en surbrillance", es = "Jugada sugerida resaltada", de = "Vorgeschlagener Zug hervorgehoben" },
 }

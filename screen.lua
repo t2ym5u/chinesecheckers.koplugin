@@ -124,7 +124,7 @@ end
 function Screen:buildLayout()
     local is_landscape = self:isLandscape()
     local title_bar = self:buildTitleBar(self.board.layout == "halma" and _("Halma") or _("Chinese Checkers"), function()
-        return {
+        local items = {
             { text = _("New game"), callback = function() self:onNewGame() end },
             { text = T(_("Board: %1"), self.board.layout == "halma" and _("Halma, 16×16") or _("Star")),
               callback = function() self:openLayoutMenu() end },
@@ -137,6 +137,11 @@ function Screen:buildLayout()
               callback = function() self:openDifficultyMenu() end },
             self:makeRulesButtonConfig(GAME_RULES_EN, GAME_RULES_FR),
         }
+        -- Only on the person's turn against the computer, right after "New game".
+        if self:canSuggest() then
+            table.insert(items, 2, { text = _("Suggest a move"), callback = function() self:onSuggest() end })
+        end
+        return items
     end)
 
     self.status_text:setMaxWidth(self:getControlsWidth())
@@ -191,7 +196,15 @@ end
 function Screen:onCellAction(cell)
     local board = self.board
     if board:isOver() or self:isAITurn() or self.ai_pending then return end
-    if self.selected and self.targets and self.targets[cell] then
+    -- A suggestion shows as a selection with one target: tapping that
+    -- target plays it, any other tap drops it and goes on as usual.
+    local sug = self.suggestion
+    if sug then
+        self:clearSuggestion()
+        if cell == sug.to then
+            return self:afterMove(board:move(sug.from, sug.to))
+        end
+    elseif self.selected and self.targets and self.targets[cell] then
         local result = board:move(self.selected, cell)
         self:setSelection(nil)
         self:afterMove(result)
@@ -252,6 +265,8 @@ end
 -- included), so the computer's replies go with it.
 function Screen:onUndo()
     if self.ai_pending then return end
+    self:cancelScheduled()  -- a suggestion still being worked out
+    self:clearSuggestion()
     local board = self.board
     if not board:undo() then
         self:updateStatus(_("Nothing to undo."))
@@ -265,8 +280,62 @@ function Screen:onUndo()
     self:maybeAI()
 end
 
+-- ---------------------------------------------------------------------------
+-- Suggest a move (one person against the computer, on the person's turn)
+--
+-- The computer's Hard search plays the person's side (deterministic: no
+-- random pick at Hard), so a suggestion never takes longer than its own Hard
+-- move. Deferred like the computer's moves; it shows as the selection of the
+-- piece with the one hole it should go to, without playing it. The next
+-- tap, undo or new game clears it.
+-- ---------------------------------------------------------------------------
+
+function Screen:canSuggest()
+    local board = self.board
+    return board.humans == 1 and board.players > 1 and not board:isOver()
+        and not self.ai_pending and board:isHuman(board.turn)
+        and #board:legalMoves(board.turn) > 0
+end
+
+-- Drops the mark and any suggestion still being worked out.
+function Screen:clearSuggestion()
+    self._suggest_seq = (self._suggest_seq or 0) + 1
+    if self.suggestion then
+        self.suggestion = nil
+        self:setSelection(nil)
+    end
+end
+
+function Screen:onSuggest()
+    if not self:canSuggest() then return end
+    self:clearSuggestion()
+    self:setSelection(nil)
+    local seq = self._suggest_seq
+    self:updateStatus(_("Thinking…"))
+    self:schedule(0.05, function()
+        if seq == self._suggest_seq then self:showSuggestion() end
+    end)
+end
+
+function Screen:findSuggestion()
+    local m = AI.chooseMove(self.board, "hard")
+    return m and { from = m.from, to = m.to }
+end
+
+function Screen:showSuggestion()
+    local move = self:canSuggest() and self:findSuggestion()
+    if move then
+        self.suggestion = move
+        self.selected, self.targets = move.from, { [move.to] = true }
+        self.board_widget.selected = self.selected
+        self.board_widget.targets = self.targets
+    end
+    self:updateStatus()
+end
+
 function Screen:onNewGame()
     self:cancelScheduled()
+    self:clearSuggestion()
     self.ai_pending = false
     self.board = self:newBoard()
     self.selected, self.targets = nil, nil
@@ -351,6 +420,8 @@ end
 
 function Screen:updateStatus(msg)
     local board = self.board
+    -- Any move clears the suggestion first, so this lasts until the next one.
+    if not msg and self.suggestion then msg = _("Suggested move highlighted") end
     local status = msg
     if not status then
         if board:isOver() then
